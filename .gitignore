@@ -1,0 +1,5 @@
+# Build artifacts
+/target
+
+# Generated output (ljdec default output dir)
+decompiled/
