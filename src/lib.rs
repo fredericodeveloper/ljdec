@@ -19,7 +19,6 @@ pub mod util;
 use std::rc::Rc;
 
 use crate::ast::Ast;
-use crate::bytecode::Bytecode;
 use crate::error::Error;
 use crate::progress::Progress;
 

@@ -659,7 +659,7 @@ impl Function {
     pub fn get_scope_begin_from_label(&self, label: u32, scope_end: u32) -> u32 {
         let mut scope_begin = self.labels[label as usize].target.wrapping_sub(1);
 
-        for (i, l) in self.labels.iter().enumerate().skip(label as usize) {
+        for (_, l) in self.labels.iter().enumerate().skip(label as usize) {
             if l.target > scope_end {
                 break;
             }
@@ -675,7 +675,7 @@ impl Function {
     pub fn get_scope_end_from_label(&self, label: u32) -> u32 {
         let mut scope_end = self.labels[label as usize].target;
 
-        for (i, l) in self.labels.iter().enumerate().skip(label as usize) {
+        for (_, l) in self.labels.iter().enumerate().skip(label as usize) {
             if l.target > scope_end {
                 break;
             }
@@ -694,7 +694,7 @@ impl Function {
         block_end: u32,
         ignore_front_label: bool,
     ) -> bool {
-        for (i, l) in self.labels.iter().enumerate().rev() {
+        for (_, l) in self.labels.iter().enumerate().rev() {
             if l.target < block_begin {
                 break;
             }
@@ -939,7 +939,7 @@ impl SlotScopeCollector {
 
             for j in (0..self.upvalue_infos[i].upvalues.len()).rev() {
                 let upvalue = self.upvalue_infos[i].upvalues[j];
-                let mut index = i;
+                let index = i;
                 let mut min_scope_begin = self.upvalue_infos[i].id;
                 let mut min_scope_end = self.upvalue_infos[i].id;
 
@@ -1001,7 +1001,6 @@ impl SlotScopeCollector {
                                     } else {
                                         break;
                                     }
-                                    index = l;
                                     l = l.wrapping_sub(1);
                                 }
                             }

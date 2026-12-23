@@ -25,15 +25,11 @@ pub use types::{
 use std::cell::RefCell;
 use std::rc::Rc;
 
-use crate::bytecode::{BC_F_FR2, BC_OP_JMP_BIAS, BC_UV_LOCAL, BC_VERSION_2, Prototype, TableConstant};
-use crate::bytecode::BC_VAR;
+use crate::bytecode::{BC_F_FR2, BC_VERSION_2, Prototype, TableConstant};
 use crate::error::Error;
 use crate::progress::Progress;
 #[allow(unused_imports)]
 use crate::DEBUG_INFO;
-
-use condition::{BuilderType, ConditionBuilder, ExpressionRef, NodeType};
-use crate::bytecode::BC_OP;
 
 /// An AST built from a bytecode file, port of `Ast`.
 pub struct Ast {
@@ -278,7 +274,7 @@ impl Ast {
         }
 
         let mut constants_fields: Vec<TableField> = Vec::new();
-        let mut fields: Vec<TableField> = Vec::new();
+        let fields: Vec<TableField> = Vec::new();
 
         if minimize_diffs {
             let mut false_field: Option<(usize, Option<usize>)> = None;

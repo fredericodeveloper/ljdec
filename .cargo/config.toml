@@ -1,0 +1,6 @@
+# Cargo aliases live in config.toml, not in Cargo.toml ([alias] there is an
+# unused manifest key).
+# The exe front-end uses std::fs/std::env and cannot target wasm; only the
+# fs-free library target can. Requires: rustup target add wasm32-unknown-unknown
+[alias]
+build-wasm = "build --lib --target wasm32-unknown-unknown --release"

@@ -1,0 +1,17 @@
+[package]
+name = "ljdec-c"
+version = "0.1.0"
+edition = "2021"
+description = "C/C++ bindings for the ljdec LuaJIT decompiler"
+license = "MIT"
+authors = ["Frederico Q. <git@frederico.is>"]
+repository = "https://github.com/fredericodeveloper/ljdec"
+homepage = "https://ljdec.frederico.is"
+keywords = ["luajit", "decompiler", "lua", "bytecode"]
+
+[lib]
+name = "ljdec_c"
+crate-type = ["cdylib", "staticlib"]
+
+[dependencies]
+ljdec = { path = "../.." }

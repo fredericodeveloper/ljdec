@@ -17,8 +17,3 @@ lto = true
 codegen-units = 1
 panic = "abort"
 strip = true
-
-[alias]
-# The exe front-end uses std::fs/std::env and cannot target wasm; only the
-# fs-free library target can. Requires: rustup target add wasm32-unknown-unknown
-build-wasm = "build --lib --target wasm32-unknown-unknown --release"

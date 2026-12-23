@@ -22,6 +22,7 @@ pub const BC_UV_LOCAL: u16 = 0x8000;
 
 #[derive(Clone, Copy, PartialEq, Eq, Default, Debug)]
 #[repr(u8)]
+#[allow(non_camel_case_types)] // mirrors the LuaJIT VM constant-tag names
 pub enum BC_KTAB {
     #[default]
     Nil,
@@ -34,6 +35,7 @@ pub enum BC_KTAB {
 
 #[derive(Clone, Copy, PartialEq, Eq, Default, Debug)]
 #[repr(u8)]
+#[allow(non_camel_case_types)]
 pub enum BC_KGC {
     #[default]
     Child,
@@ -46,6 +48,7 @@ pub enum BC_KGC {
 
 #[derive(Clone, Copy, PartialEq, Eq, Default, Debug)]
 #[repr(u8)]
+#[allow(non_camel_case_types)]
 pub enum BC_KNUM {
     #[default]
     Int,
@@ -54,6 +57,7 @@ pub enum BC_KNUM {
 
 #[derive(Clone, Copy, PartialEq, Eq, Default, Debug)]
 #[repr(u8)]
+#[allow(non_camel_case_types)]
 pub enum BC_VAR {
     #[default]
     End,
@@ -310,6 +314,7 @@ pub fn parse(
 struct ReaderCursor<'a> {
     buf: &'a [u8],
     pos: u64,
+    #[allow(dead_code)] // retained to mirror the C++ reader's file_path member
     file_path: &'a str,
 }
 

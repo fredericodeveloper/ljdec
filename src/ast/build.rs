@@ -4157,7 +4157,6 @@ impl Ast {
                 }
 
                 if !valid {
-                    index = INVALID_ID as usize;
                     break;
                 }
                 previous_valid_index = index;
@@ -4342,7 +4341,7 @@ impl Ast {
                 let j_stmt_idx = block[j].unwrap();
                 let j_stmt = Rc::clone(&self.statements[j_stmt_idx]);
                 let j_ty = j_stmt.borrow().ty;
-                let mut do_merge = false;
+                let do_merge;
                 if j_ty == StatementType::Condition {
                     let jid = j_stmt.borrow().instruction.id;
                     let jt = j_stmt.borrow().instruction.target;
@@ -5029,7 +5028,7 @@ impl Ast {
             let stmt_ty = stmt.borrow().ty;
             // Whether to run the tail loops (C++ `break` out of the switch);
             // everything else hits `default: continue`.
-            let mut run_tail = false;
+            let run_tail;
 
             match stmt_ty {
                 StatementType::Assignment => {
@@ -5893,7 +5892,7 @@ impl Ast {
     fn clean_up(&mut self, function_idx: usize) {
         if self.functions[function_idx].borrow().has_debug_info {
             let param_names = self.functions[function_idx].borrow().parameter_names.clone();
-            let mut f = self.functions[function_idx].borrow_mut();
+            let f = self.functions[function_idx].borrow_mut();
             for i in 0..param_names.len() {
                 let active = f
                     .slot_scope_collector
@@ -6776,7 +6775,7 @@ impl Ast {
                         .slot_scope_collector
                         .remove_scope(slot, scope);
                     {
-                        let mut v = &mut stmt.borrow_mut().assignment.variables[0];
+                        let v = &mut stmt.borrow_mut().assignment.variables[0];
                         v.ty = VariableType::TableIndex;
                         v.table = Some(te);
                         v.table_index = key;

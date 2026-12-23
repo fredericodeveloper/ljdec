@@ -5,7 +5,8 @@ into readable Lua source.
 
 This is a Rust port of
 [luajit-decompiler-v2](https://github.com/marsinator358/luajit-decompiler-v2),
-original project by [marsinator358](https://github.com/marsinator358).
+original project by [marsinator358](https://github.com/marsinator358). It does
+not aim to be a 1:1 port.
 
 ## Usage
 
@@ -48,3 +49,50 @@ fn main() {
     print!("{source}");
 }
 ```
+
+## Bindings
+
+All bindings expose the same three options (`ignore_debug_info`,
+`minimize_diffs`, `unrestricted_ascii` — all default off), matching the CLI
+flags `-i`, `-m` and `-u`. Failures raise / throw / return NULL with error
+details.
+
+### Python — `bindings/python`
+
+```python
+import ljdec
+
+source = ljdec.decompile(open("input.luac", "rb").read())
+```
+
+Build the extension module with maturin
+(`maturin build -m bindings/python/Cargo.toml`), or with plain cargo and copy
+`target/release/libljdec.so` next to your script as `ljdec.so`.
+
+### JavaScript / TypeScript — `bindings/js`
+
+```js
+const ljdec = require("./bindings/js/pkg/pkg.js");
+
+const source = ljdec.decompile(bytes);
+```
+
+Build with `sh bindings/js/build.sh` (cargo + wasm-bindgen-cli, output in
+`pkg/`); TypeScript types are generated in `pkg/pkg.d.ts`.
+
+### C / C++ — `bindings/c`
+
+```c
+#include "ljdec.h"
+
+/* NULL options = all defaults; free the result with ljdec_free(). */
+char *source = ljdec_decompile(data, len, NULL, &err);
+```
+
+Build the library with cargo (`bindings/c`); regenerate the header with
+`sh bindings/c/build-header.sh` (cbindgen). `include/ljdec.hpp` adds a C++
+RAII wrapper (`ljdec::decompile`, throws `std::runtime_error`).
+
+## License
+
+MIT — same as the upstream [luajit-decompiler-v2](https://github.com/marsinator358/luajit-decompiler-v2) (Copyright © 2023 marsinator358); see [LICENSE](LICENSE).

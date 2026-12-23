@@ -1,0 +1,25 @@
+{
+  "name": "ljdec",
+  "version": "0.1.0",
+  "description": "WebAssembly bindings for the ljdec LuaJIT decompiler",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fredericodeveloper/ljdec.git"
+  },
+  "homepage": "https://ljdec.frederico.is",
+  "keywords": ["luajit", "decompiler", "lua", "bytecode", "wasm"],
+  "main": "./pkg/node/pkg.js",
+  "browser": "./pkg/browser/pkg.js",
+  "types": "./pkg/browser/pkg.d.ts",
+  "exports": {
+    ".": {
+      "types": "./pkg/browser/pkg.d.ts",
+      "browser": "./pkg/browser/pkg.js",
+      "node": "./pkg/node/pkg.js",
+      "import": "./pkg/browser/pkg.js",
+      "default": "./pkg/browser/pkg.js"
+    }
+  },
+  "files": ["pkg"]
+}

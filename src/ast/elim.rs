@@ -1211,7 +1211,7 @@ impl Ast {
                                     let prev_idx = block[i - 1].unwrap();
                                     let prev = Rc::clone(&self.statements[prev_idx]);
                                     let table_expr = last_var.table.unwrap();
-                                    let prev_table_slot = self.expr_slot(table_expr);
+                                    let _prev_table_slot = self.expr_slot(table_expr);
 
                                     let c1 = prev.borrow().assignment.is_table_constructor;
                                     let c2 = prev
@@ -1322,7 +1322,7 @@ impl Ast {
                                                         };
                                                     // Erase a nil-valued constant field
                                                     // with a matching key.
-                                                    let mut pe_ref =
+                                                    let pe_ref =
                                                         self.expressions[pe].clone();
                                                     {
                                                         let mut e = pe_ref.borrow_mut();
@@ -1369,7 +1369,7 @@ impl Ast {
                                                     .expressions
                                                     .last()
                                                     .and_then(|e| *e);
-                                                let mut pe_ref =
+                                                let pe_ref =
                                                     self.expressions[pe].clone();
                                                 let mut em = pe_ref.borrow_mut();
                                                 if let ExpressionData::Table(t) =

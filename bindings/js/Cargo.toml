@@ -1,0 +1,18 @@
+[package]
+name = "ljdec-js"
+version = "0.1.0"
+edition = "2021"
+description = "WebAssembly bindings for the ljdec LuaJIT decompiler"
+license = "MIT"
+authors = ["Frederico Q. <git@frederico.is>"]
+repository = "https://github.com/fredericodeveloper/ljdec"
+homepage = "https://ljdec.frederico.is"
+keywords = ["luajit", "decompiler", "lua", "bytecode", "wasm"]
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+js-sys = "0.3.107"
+ljdec = { path = "../.." }
+wasm-bindgen = "0.2.130"

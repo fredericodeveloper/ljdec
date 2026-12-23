@@ -3,3 +3,14 @@
 
 # Generated output (ljdec default output dir)
 decompiled/
+
+# Binding build artifacts
+bindings/*/target/
+bindings/js/pkg/
+__pycache__/
+*.so
+*.dll
+*.dylib
+
+# Sample LuaJIT bytecode kept locally; a misnamed .luac blob, never tracked
+/init.lua

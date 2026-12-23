@@ -10,6 +10,7 @@ pub const BC_OP_JMP_BIAS: u16 = 0x8000;
 /// Canonical opcode set.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 #[repr(u8)]
+#[allow(non_camel_case_types)] // mirrors the LuaJIT VM opcode macro names
 pub enum BC_OP {
     // comparisons
     IsLt,
