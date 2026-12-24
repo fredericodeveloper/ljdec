@@ -18,7 +18,9 @@ crate-type = ["cdylib"]
 # Renamed: the extension module itself is the `ljdec` crate (see [lib]),
 # which would collide with the dependency's name.
 ljdec_core = { package = "ljdec", path = "../.." }
-pyo3 = { version = "0.30.1", features = ["extension-module"] }
+# abi3-py39: build one portable wheel for CPython >= 3.9 (lowest floor pyo3
+# 0.30 exposes). Coexists with extension-module for building the ext module.
+pyo3 = { version = "0.30.1", features = ["extension-module", "abi3-py39"] }
 
 # PyO3 turns panics into Python exceptions; `panic = "abort"` would kill the
 # interpreter instead, so it must not inherit the root's release profile.

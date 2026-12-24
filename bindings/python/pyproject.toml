@@ -1,0 +1,23 @@
+[build-system]
+requires = ["maturin>=1.0,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "ljdec"
+version = "0.1.0"
+description = "LuaJIT decompiler: turns LuaJIT bytecode (.luac) back into readable Lua source"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Frederico Q.", email = "git@frederico.is" }]
+keywords = ["luajit", "decompiler", "lua", "bytecode"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Rust",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "License :: OSI Approved :: MIT License",
+]
+
+[project.urls]
+Homepage = "https://ljdec.frederico.is"
+Repository = "https://github.com/fredericodeveloper/ljdec"

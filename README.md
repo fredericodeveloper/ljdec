@@ -65,20 +65,31 @@ import ljdec
 source = ljdec.decompile(open("input.luac", "rb").read())
 ```
 
-Build the extension module with maturin
-(`maturin build -m bindings/python/Cargo.toml`), or with plain cargo and copy
+Build the extension module with maturin (`maturin build -m
+bindings/python/Cargo.toml`), which produces a portable **abi3** wheel — one
+wheel covering CPython ≥ 3.9 — or with plain cargo and copy
 `target/release/libljdec.so` next to your script as `ljdec.so`.
 
 ### JavaScript / TypeScript — `bindings/js`
 
-```js
-const ljdec = require("./bindings/js/pkg/pkg.js");
+Published on npm as **[`ljdec`](https://www.npmjs.com/package/ljdec)**, shipping
+both a Node build and a browser (WASM/ESM) build chosen automatically through
+the package `exports` map.
 
-const source = ljdec.decompile(bytes);
+```js
+// Node.js — synchronous, no init
+const { decompile } = require("ljdec");
+const source = decompile(bytes); // Buffer or Uint8Array -> string
+
+// Browser / bundlers — ESM, requires an async init()
+import init, { decompile } from "ljdec";
+await init();
+const source = decompile(new Uint8Array(bytes));
 ```
 
-Build with `sh bindings/js/build.sh` (cargo + wasm-bindgen-cli, output in
-`pkg/`); TypeScript types are generated in `pkg/pkg.d.ts`.
+Build locally with `sh bindings/js/build.sh` (cargo + wasm-bindgen-cli
+`0.2.130`); outputs `pkg/node` (CommonJS) and `pkg/browser` (ESM) plus the
+`package.json`. See [`bindings/js/README.md`](bindings/js/README.md).
 
 ### C / C++ — `bindings/c`
 

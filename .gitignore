@@ -12,5 +12,8 @@ __pycache__/
 *.dll
 *.dylib
 
+# maturin wheel build output
+dist/
+
 # Sample LuaJIT bytecode kept locally; a misnamed .luac blob, never tracked
 /init.lua

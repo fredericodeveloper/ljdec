@@ -8,6 +8,8 @@ authors = ["Frederico Q. <git@frederico.is>"]
 keywords = ["luajit", "decompiler", "lua", "bytecode"]
 repository = "https://github.com/fredericodeveloper/ljdec"
 homepage = "https://ljdec.frederico.is"
+readme = "README.md"
+categories = ["parser-implementations", "command-line-utilities"]
 
 [dependencies]
 
