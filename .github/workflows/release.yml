@@ -23,9 +23,6 @@ concurrency:
   group: release-${{ inputs.tag || github.ref }}
   cancel-in-progress: false
 
-env:
-  BIN_NAME: ljdec
-
 jobs:
   build:
     name: Build ${{ matrix.target }}
@@ -42,7 +39,7 @@ jobs:
             target: aarch64-unknown-linux-gnu
             archive: tar.gz
             ext: ''
-            cross_linker: aarch64-linux-gnu-gcc
+            cross: true
           - os: macos-latest
             target: x86_64-apple-darwin
             archive: tar.gz
@@ -64,32 +61,36 @@ jobs:
         with:
           ref: ${{ inputs.tag || github.ref }}
       - name: Install cross linker (Linux ARM64)
-        if: matrix.cross_linker != ''
-        run: sudo apt-get update && sudo apt-get install -y gcc-${{ matrix.target }}
+        if: matrix.cross
+        run: sudo apt-get update && sudo apt-get install -y gcc-aarch64-linux-gnu
       - name: Install Rust target
         run: rustup target add ${{ matrix.target }}
       - name: Build (release)
         env:
-          CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER: ${{ matrix.cross_linker }}
+          CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER: aarch64-linux-gnu-gcc
         run: cargo build --release --locked --target ${{ matrix.target }}
       - name: Package (unix)
         if: matrix.archive == 'tar.gz'
+        env:
+          TARGET: ${{ matrix.target }}
         run: |
           mkdir dist
-          cp "target/${{ matrix.target }}/release/${BIN_NAME}${{ matrix.ext }}" "dist/${BIN_NAME}-${{ matrix.target }}"
-          tar -czf "${BIN_NAME}-${{ matrix.target }}.tar.gz" -C dist "${BIN_NAME}-${{ matrix.target }}"
+          cp "target/$TARGET/release/ljdec${{ matrix.ext }}" "dist/ljdec-$TARGET"
+          tar -czf "ljdec-$TARGET.tar.gz" -C dist "ljdec-$TARGET"
       - name: Package (windows)
         if: matrix.archive == 'zip'
         shell: pwsh
+        env:
+          TARGET: ${{ matrix.target }}
         run: |
           New-Item -ItemType Directory -Force -Path dist | Out-Null
-          Copy-Item "target/${{ matrix.target }}/release/${BIN_NAME}${{ matrix.ext }}" "dist/${BIN_NAME}-${{ matrix.target }}${{ matrix.ext }}"
-          Compress-Archive -Path "dist/${BIN_NAME}-${{ matrix.target }}${{ matrix.ext }}" -DestinationPath "${BIN_NAME}-${{ matrix.target }}.zip"
+          Copy-Item "target/$env:TARGET/release/ljdec.exe" "dist/ljdec-$env:TARGET.exe"
+          Compress-Archive -Path "dist/ljdec-$env:TARGET.exe" -DestinationPath "ljdec-$env:TARGET.zip"
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.target }}
-          path: ${{ matrix.target }}.${{ matrix.archive }}
+          path: ljdec-${{ matrix.target }}.${{ matrix.archive }}
           if-no-files-found: error
 
   release:
