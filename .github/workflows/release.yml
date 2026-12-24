@@ -1,6 +1,6 @@
 name: release
 
-# Builds release binaries for Windows, Linux and macOS and attaches them to a
+# Builds release binaries for Windows and Linux and attaches them to a
 # GitHub Release whenever a v* tag is pushed.
 #
 # Retroactive releases: run this manually via workflow_dispatch with the name
@@ -40,14 +40,6 @@ jobs:
             archive: tar.gz
             ext: ''
             cross: true
-          - os: macos-latest
-            target: x86_64-apple-darwin
-            archive: tar.gz
-            ext: ''
-          - os: macos-latest
-            target: aarch64-apple-darwin
-            archive: tar.gz
-            ext: ''
           - os: windows-latest
             target: x86_64-pc-windows-msvc
             archive: zip
